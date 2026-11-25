@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta name="description" content="À table! Good food and family time.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-512.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>À table! — Good food, together</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" id="brand-home" href="#home" aria-label="À table! home">
+      <span class="brand-mark" aria-hidden="true">À</span>
+      <span><strong>À table!</strong><small>Good food, together</small></span>
+    </a>
+    <button class="icon-button mobile-search-trigger" id="mobile-search-trigger" aria-label="Search recipes">⌕</button>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <button data-page="home" class="nav-link active">Recipes</button>
+      <button data-page="kitchen" class="nav-link">My Kitchen</button>
+      <button data-page="shopping" class="nav-link">Shopping list <span class="nav-count" id="shopping-count">0</span></button>
+      <button data-page="favourites" class="nav-link">Favourites</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section class="page active" id="page-home" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1 id="hero-title">Good food.<br><em>Family time.</em></h1>
+          <div class="hero-actions">
+            <button class="button button-primary" data-page="kitchen">Cook with what you have <span aria-hidden="true">↗</span></button>
+            <button class="button button-text" id="surprise-button">Surprise me <span aria-hidden="true">✳</span></button>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a family meal">
+          <div class="sun-disc"></div><div class="hero-leaf leaf-one"></div><div class="hero-leaf leaf-two"></div>
+          <div class="plate plate-outer"><div class="plate plate-inner"><span class="food-mark">✿</span><span class="food-mark mark-two">●</span><span class="food-mark mark-three">⌁</span></div></div>
+          <span class="art-caption">Around the table is our favourite place.</span>
+        </div>
+      </div>
+
+      <div class="home-content">
+        <div class="section-heading">
+          <div><p class="eyebrow">Your next favourite</p><h2>Find your kind of delicious</h2></div>
+          <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="recipe-search" type="search" placeholder="Search recipes or ingredients…" autocomplete="off"><kbd>/</kbd></label>
+        </div>
+        <div class="category-row" id="category-row" aria-label="Recipe categories">
+          <button class="category-chip selected" data-category="">Everything</button>
+          <button class="category-chip" data-category="Quick">Quick & easy</button>
+          <button class="category-chip" data-category="Vegetarian">Vegetarian</button>
+          <button class="category-chip" data-category="Italian">Italian</button>
+          <button class="category-chip" data-category="Argentine">Argentine</button>
+          <button class="category-chip" data-category="Family-friendly">Family favourites</button>
+        </div>
+        <details class="filter-drawer">
+          <summary>More ways to find a recipe <span aria-hidden="true">＋</span></summary>
+          <div class="filter-grid">
+            <label>Cuisine<select id="cuisine-filter"><option value="">Any cuisine</option></select></label>
+            <label>Maximum time<select id="time-filter"><option value="">Any time</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></label>
+            <label>Difficulty<select id="difficulty-filter"><option value="">Any level</option><option>Easy</option><option>Medium</option></select></label>
+            <label>Meal type<select id="meal-filter"><option value="">Any meal</option><option>Dinner</option><option>Lunch</option><option>Breakfast</option><option>Brunch</option><option>Dessert</option></select></label>
+            <label class="check-filter"><input type="checkbox" id="family-filter"> Family-friendly</label>
+          </div>
+        </details>
+        <div class="results-meta"><span id="recipe-result-count">Recipes to make you hungry</span><button class="clear-filters" id="clear-filters">Clear filters</button></div>
+        <div class="recipe-grid" id="recipe-grid" aria-live="polite"></div>
+        <div class="empty-state hidden" id="home-empty"><span>⌕</span><h3>No recipes found just yet</h3><p>Try a different ingredient or clear a filter to see more ideas.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-kitchen" aria-labelledby="kitchen-title">
+      <div class="page-intro kitchen-intro">
+        <p class="eyebrow">A little less grocery shopping</p><h1 id="kitchen-title">What's in <em>your kitchen?</em></h1>
+        <p>Tell us what you have, and we'll find something good to make. We match by ingredient presence, not exact quantities. Recipes with meat or fish appear only when you have that main ingredient.</p>
+      </div>
+      <div class="kitchen-panel">
+        <label class="ingredient-entry" for="ingredient-search"><span aria-hidden="true">＋</span><input id="ingredient-search" type="search" placeholder="Add an ingredient, like tomatoes…" autocomplete="off" aria-autocomplete="list" aria-controls="ingredient-suggestions"><button id="add-ingredient">Add</button><ul id="ingredient-suggestions" class="suggestions" role="listbox"></ul></label>
+        <div class="quick-picks"><span>Popular:</span><button data-ingredient="eggs">Eggs</button><button data-ingredient="tomato">Tomatoes</button><button data-ingredient="chicken">Chicken</button><button data-ingredient="potato">Potatoes</button><button data-ingredient="rice">Rice</button><button data-ingredient="onion">Onions</button></div>
+        <div class="selected-ingredients" id="selected-ingredients" aria-live="polite"></div>
+        <div class="kitchen-controls"><button class="button button-text" id="clear-pantry">Clear ingredients</button><label class="toggle-label"><input id="pantry-staples" type="checkbox"><span class="toggle"></span> Assume I have salt, pepper, oil & water</label></div>
+      </div>
+      <div class="section-heading match-heading"><div><p class="eyebrow">Made for what you have</p><h2>Recipes that fit</h2></div><span class="match-note">Optional ingredients aren't counted as missing.</span></div>
+      <div class="recipe-grid" id="match-grid" aria-live="polite"></div>
+      <div class="empty-state" id="kitchen-empty"><span>✳</span><h3>Your kitchen is a good place to start</h3><p>Add a few ingredients above and we'll find recipes to match.</p></div>
+    </section>
+
+    <section class="page" id="page-shopping" aria-labelledby="shopping-title">
+      <div class="page-intro shopping-intro">
+        <p class="eyebrow">The only list you need</p><h1 id="shopping-title">Shopping <em>list</em></h1>
+        <p>Everything for your next lovely meal, all in one place.</p>
+      </div>
+      <div class="shopping-toolbar">
+        <form id="manual-item-form" class="manual-item-form"><label class="sr-only" for="manual-item">Add an item</label><input id="manual-item" placeholder="Add something to your list…" autocomplete="off" required><input id="manual-unit" class="unit-input" placeholder="Unit (e.g. g, ml)" aria-label="Unit"><button class="button button-primary" type="submit">Add item</button></form>
+        <div class="list-actions"><button class="button button-outline" id="copy-list">Copy to share</button><button class="button button-text" id="clear-purchased">Clear purchased</button><button class="button button-text danger-text" id="clear-list">Clear all</button></div>
+      </div>
+      <div id="shopping-groups" class="shopping-groups"></div>
+      <div class="empty-state hidden" id="shopping-empty"><span>✓</span><h3>Your list is all clear</h3><p>Add ingredients from a recipe or jot down something you need.</p><button class="button button-primary" data-page="home">Find a recipe</button></div>
+    </section>
+
+    <section class="page" id="page-favourites" aria-labelledby="favourites-title">
+      <div class="page-intro">
+        <p class="eyebrow">The ones you love</p><h1 id="favourites-title">Your <em>favourites</em></h1>
+        <p>Keep the family-approved recipes close at hand.</p>
+      </div>
+      <div class="recipe-grid" id="favourites-grid"></div>
+      <div class="empty-state hidden" id="favourites-empty"><span>♡</span><h3>A little room for a favourite</h3><p>Tap the heart on any recipe to save it here for next time.</p><button class="button button-primary" data-page="home">Explore recipes</button></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>Made with love for your family. Christmas 2026.</span><span>Buenos Aires, Argentina <span aria-hidden="true">♡</span></span></footer>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button data-page="home" class="active"><span aria-hidden="true">⌂</span><small>Recipes</small></button>
+    <button data-page="kitchen"><span aria-hidden="true">✿</span><small>My Kitchen</small></button>
+    <button data-page="shopping"><span class="nav-icon-basket" aria-hidden="true">▱</span><small>Shopping</small><span class="bottom-count" id="bottom-shopping-count">0</span></button>
+    <button data-page="favourites"><span aria-hidden="true">♡</span><small>Favourites</small></button>
+  </nav>
+
+  <dialog id="recipe-dialog" class="recipe-dialog"><button class="dialog-close" id="close-dialog" aria-label="Close recipe">×</button><div id="recipe-detail"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
