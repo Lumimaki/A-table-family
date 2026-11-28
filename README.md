@@ -7,10 +7,10 @@ A small, offline-friendly family recipe book and kitchen companion. Everything r
 The app uses `fetch()` for the recipe file, so open it through a local web server rather than directly as a `file://` URL. From this folder, run either:
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8001
 ```
 
-Then visit [http://localhost:8000](http://localhost:8000). You can also use any simple static-file server. The service worker requires localhost or HTTPS.
+Then visit [http://localhost:8001](http://localhost:8001). You can also use any simple static-file server. The service worker requires localhost or HTTPS.
 
 ## Publish with GitHub Pages
 
