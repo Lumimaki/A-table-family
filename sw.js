@@ -1,5 +1,5 @@
-const CACHE_NAME = "a-table-v3";
-const CORE_ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./recipes.json", "./manifest.json", "./icons/icon.svg", "./icons/icon-512.png"];
+const CACHE_NAME = "a-table-v5";
+const CORE_ASSETS = ["./", "./index.html", "./style.css?v=5", "./app.js", "./recipes.json", "./manifest.json", "./icons/icon.svg", "./icons/icon-512.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting()));
