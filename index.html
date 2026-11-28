@@ -8,14 +8,14 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-512.png">
-  <link rel="stylesheet" href="./style.css?v=8">
+  <link rel="stylesheet" href="./style.css?v=12">
   <title>À table! — Good food, together</title>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" id="brand-home" href="#home" aria-label="À table! home">
       <span class="brand-mark" aria-hidden="true">À</span>
-      <span><strong>À table!</strong><small>Good food, together</small></span>
+      <span><strong>À table!</strong><small>Family recipe collection</small></span>
     </a>
     <button class="icon-button mobile-search-trigger" id="mobile-search-trigger" aria-label="Search recipes">⌕</button>
     <nav class="desktop-nav" aria-label="Main navigation">
@@ -30,16 +30,32 @@
     <section class="page active" id="page-home" aria-labelledby="hero-title">
       <div class="hero">
         <div class="hero-copy">
-          <h1 id="hero-title">Good food.<br><em>Family time.</em></h1>
+          <p class="eyebrow hero-eyebrow">Family recipe collection</p>
+          <h1 id="hero-title">What shall we<br><em>eat today?</em></h1>
+          <p class="hero-description">The meals we make at home, kept together in one place.</p>
           <div class="hero-actions">
             <button class="button button-primary" data-page="kitchen">Cook with what you have <span aria-hidden="true">↗</span></button>
             <button class="button button-text" id="surprise-button">Surprise me <span aria-hidden="true">✳</span></button>
           </div>
         </div>
         <div class="hero-art fridge-art" aria-label="A family fridge decorated with landscape photos and a note">
-          <div class="fridge-shell">
+          <div class="fridge-shell" id="fridge-shell">
             <div class="fridge-freezer" aria-hidden="true"></div>
-            <div class="fridge-door">
+            <div class="fridge-interior" id="fridge-interior" aria-hidden="true">
+              <span class="interior-shelf shelf-upper" aria-hidden="true"></span>
+              <span class="interior-shelf shelf-middle" aria-hidden="true"></span>
+              <span class="interior-shelf shelf-lower" aria-hidden="true"></span>
+              <span class="single-apple" role="img" aria-label="One red apple">
+                <svg viewBox="0 0 64 72" aria-hidden="true">
+                  <path d="M32 20c-4-7-2-14 3-18 2 7 1 13-3 18Z" fill="#655640"/>
+                  <path d="M35 14c5-9 14-10 20-7-2 8-10 13-20 11Z" fill="#586b4b"/>
+                  <path d="M31 22c-8-7-22-5-26 6-5 14 5 38 16 41 5 1 8-2 12-2s7 3 12 2c11-3 21-27 16-41-4-11-18-13-26-6-2 2-3 2-4 0Z" fill="#ad5145"/>
+                  <path d="M12 33c-2 8 1 17 5 22" fill="none" stroke="#d47c68" stroke-linecap="round" stroke-width="2"/>
+                </svg>
+              </span>
+              <button type="button" class="fridge-close" id="fridge-close" aria-label="Close fridge">×</button>
+            </div>
+            <div class="fridge-door" id="fridge-door" role="button" tabindex="0" aria-label="Open fridge" aria-expanded="false" aria-controls="fridge-interior">
               <div class="fridge-photo">
                 <img src="./images/fridge/lake-sunset.jpg" alt="Sunset reflected across a calm lake framed by pine trees">
               </div>
@@ -58,7 +74,7 @@
 
       <div class="home-content">
         <div class="section-heading">
-          <div><p class="eyebrow">Your next favourite</p><h2>Find your kind of delicious</h2></div>
+          <div><p class="eyebrow">From our kitchen</p><h2>Recipes for every day</h2></div>
           <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="recipe-search" type="search" placeholder="Search recipes or ingredients…" autocomplete="off"><kbd>/</kbd></label>
         </div>
         <div class="category-row" id="category-row" aria-label="Recipe categories">
@@ -124,7 +140,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><span>Made with love for your family. Christmas 2026.</span><span>Buenos Aires, Argentina <span aria-hidden="true">♡</span></span></footer>
+  <footer class="site-footer"><span>A family recipe collection.</span><span>Buenos Aires, Argentina</span></footer>
   <nav class="bottom-nav" aria-label="Main navigation">
     <button data-page="home" class="active"><span aria-hidden="true">⌂</span><small>Recipes</small></button>
     <button data-page="kitchen"><span aria-hidden="true">✿</span><small>My Kitchen</small></button>
@@ -134,6 +150,6 @@
 
   <dialog id="recipe-dialog" class="recipe-dialog"><button class="dialog-close" id="close-dialog" aria-label="Close recipe">×</button><div id="recipe-detail"></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=11" defer></script>
 </body>
 </html>

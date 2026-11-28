@@ -343,6 +343,25 @@ async function init() {
   }
 }
 function setupEvents() {
+  const fridgeShell = document.querySelector("#fridge-shell");
+  const fridgeDoor = document.querySelector("#fridge-door");
+  const fridgeInterior = document.querySelector("#fridge-interior");
+  const fridgeClose = document.querySelector("#fridge-close");
+  const setFridgeOpen = open => {
+    fridgeShell.classList.toggle("is-open", open);
+    fridgeDoor.setAttribute("aria-expanded", String(open));
+    fridgeDoor.setAttribute("aria-label", open ? "Close fridge" : "Open fridge");
+    fridgeInterior.setAttribute("aria-hidden", String(!open));
+    if (!open && document.activeElement === fridgeClose) fridgeDoor.focus();
+  };
+  const toggleFridge = () => setFridgeOpen(fridgeDoor.getAttribute("aria-expanded") !== "true");
+  fridgeDoor.addEventListener("click", toggleFridge);
+  fridgeDoor.addEventListener("keydown", event => {
+    if (event.repeat || (event.key !== "Enter" && event.key !== " ")) return;
+    event.preventDefault();
+    toggleFridge();
+  });
+  fridgeClose.addEventListener("click", () => setFridgeOpen(false));
   document.querySelector("#brand-home").addEventListener("click",event => {
     event.preventDefault();
     switchPage("home");
