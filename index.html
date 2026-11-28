@@ -8,7 +8,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-512.png">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=5">
   <title>À table! — Good food, together</title>
 </head>
 <body>
@@ -36,10 +36,24 @@
             <button class="button button-text" id="surprise-button">Surprise me <span aria-hidden="true">✳</span></button>
           </div>
         </div>
-        <div class="hero-art" aria-label="Illustration of a family meal">
-          <div class="sun-disc"></div><div class="hero-leaf leaf-one"></div><div class="hero-leaf leaf-two"></div>
-          <div class="plate plate-outer"><div class="plate plate-inner"><span class="food-mark">✿</span><span class="food-mark mark-two">●</span><span class="food-mark mark-three">⌁</span></div></div>
-          <span class="art-caption">Around the table is our favourite place.</span>
+        <div class="hero-art fridge-art" aria-label="A family fridge decorated with landscape photos and a note">
+          <div class="fridge-shell">
+            <div class="fridge-freezer" aria-hidden="true"></div>
+            <div class="fridge-door">
+              <div class="fridge-photo scenic-photo scenic-coast" role="img" aria-label="Landscape photo placeholder">
+                <span class="photo-sun" aria-hidden="true"></span><span class="photo-horizon" aria-hidden="true"></span>
+              </div>
+              <div class="fridge-photo scenic-photo scenic-hills" role="img" aria-label="Landscape photo placeholder">
+                <span class="photo-sun" aria-hidden="true"></span><span class="photo-horizon" aria-hidden="true"></span>
+              </div>
+              <div class="fridge-photo scenic-photo scenic-lake" role="img" aria-label="Landscape photo placeholder">
+                <span class="photo-sun" aria-hidden="true"></span><span class="photo-horizon" aria-hidden="true"></span>
+              </div>
+              <div class="fridge-note"><span class="note-pin" aria-hidden="true"></span><p lang="fi">Mitä tänään<br>syötäisiin?</p></div>
+              <span class="fridge-handle" aria-hidden="true"></span>
+            </div>
+          </div>
+          <span class="art-caption">A little note from home.</span>
         </div>
       </div>
 
