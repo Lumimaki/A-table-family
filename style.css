@@ -24,15 +24,10 @@
 .fridge-photo{position:absolute;z-index:1;width:108px;padding:6px 6px 9px;background:#fffefa;border:1px solid #e6e3d9;border-radius:3px;box-shadow:0 5px 10px #27302626}
 .fridge-photo:nth-child(1){left:27px;top:24px;transform:rotate(-5deg)}
 .fridge-photo:nth-child(2){left:151px;top:29px;transform:rotate(4deg)}
-.fridge-photo:nth-child(3){left:33px;top:148px;transform:rotate(3deg)}
-.scenic-photo{height:70px;overflow:hidden;position:relative;background:linear-gradient(#f4cba0 0 48%,#b9c7b1 49% 55%,#758f7a 56%);box-shadow:inset 0 0 0 1px #34402d18}
-.fridge-photo.scenic-photo{position:absolute}
-.scenic-hills{background:linear-gradient(#d5d8c6 0 55%,#9fae8a 56% 100%)}
-.scenic-lake{background:linear-gradient(#f1d8ae 0 47%,#98b7b7 48% 100%)}
-.photo-sun{position:absolute;z-index:1;right:15px;top:10px;width:13px;height:13px;border-radius:50%;background:#ffe5a7;box-shadow:0 0 12px #fff2aa99}
-.photo-horizon{position:absolute;left:-8%;bottom:-17%;width:116%;height:62%;clip-path:polygon(0 68%,20% 27%,37% 59%,57% 7%,78% 57%,100% 27%,100% 100%,0 100%);background:linear-gradient(155deg,#a8b78c,#57735c)}
-.scenic-hills .photo-horizon{background:linear-gradient(155deg,#bbc49a,#697e5f)}
-.scenic-lake .photo-horizon{background:linear-gradient(180deg,#afc3ad 0 30%,#597f83 31% 100%);clip-path:polygon(0 18%,25% 32%,46% 12%,72% 31%,100% 16%,100% 100%,0 100%)}
+.fridge-photo:nth-child(3){left:33px;top:130px;transform:rotate(3deg)}
+.fridge-photo img{display:block;width:100%;height:70px;object-fit:cover}
+.fridge-photo.portrait-photo{width:96px}
+.fridge-photo.portrait-photo img{height:104px;object-position:center 68%}
 .fridge-note{position:absolute;z-index:2;right:29px;top:151px;width:132px;min-height:103px;padding:18px 9px 10px;display:grid;place-items:center;background:linear-gradient(145deg,#fff1bc,#f6df9e);box-shadow:0 5px 11px #27302626;transform:rotate(3deg)}
 .fridge-note p{margin:0;color:#57513c;text-align:center;font:italic 17px/1.35 "Bradley Hand","Segoe Print","Comic Sans MS",cursive}
 .note-pin{position:absolute;top:-7px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:#bd7054;border:2px solid #f8ded0;box-shadow:0 1px 3px #3335}
