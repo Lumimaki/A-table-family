@@ -17,19 +17,17 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
 .hero-art.fridge-art{height:390px;transform:none}
-.fridge-shell{position:relative;width:min(335px,92%);height:350px;border:1px solid #aeb5b6;border-radius:22px 22px 14px 14px;background:linear-gradient(112deg,#bec4c5 0%,#e8ebea 18%,#cbd0d1 42%,#edf0ef 72%,#b9c0c1 100%);box-shadow:inset 4px 0 8px #fff8,inset -5px 0 9px #65707324,0 22px 34px #30382020}
-.fridge-freezer{height:76px;border-bottom:1px solid #9fa7a8;box-shadow:0 2px 3px #fff8,inset 0 -3px 5px #65707312}
+.fridge-shell{position:relative;width:min(335px,92%);height:350px;border:1px solid #aeb5b6;border-radius:17px;background:linear-gradient(112deg,#c7cbcc 0%,#e7e9e9 24%,#cdd1d2 55%,#e4e6e6 80%,#c3c8c9 100%);box-shadow:inset 3px 0 6px #fff7,inset -3px 0 7px #65707318,0 16px 30px #30382016}
+.fridge-freezer{height:70px;border-bottom:1px solid #a6adae;box-shadow:0 1px 2px #fff8}
 .fridge-door{position:absolute;inset:76px 0 0;border-radius:0 0 13px 13px}
-.fridge-handle{position:absolute;right:12px;top:50px;width:7px;height:112px;border:1px solid #aeb3b3;border-radius:8px;background:linear-gradient(90deg,#9ca3a4,#f2f4f3 55%,#a7adae);box-shadow:1px 2px 3px #50585840}
-.fridge-photo{position:absolute;z-index:1;width:108px;padding:6px 6px 9px;background:#fffefa;border:1px solid #e6e3d9;border-radius:3px;box-shadow:0 5px 10px #27302626}
-.fridge-photo:nth-child(1){left:27px;top:24px;transform:rotate(-5deg)}
-.fridge-photo:nth-child(2){left:151px;top:29px;transform:rotate(4deg)}
-.fridge-photo:nth-child(3){left:33px;top:130px;transform:rotate(3deg)}
+.fridge-handle{position:absolute;right:13px;top:47px;width:5px;height:106px;border:1px solid #aeb3b3;border-radius:5px;background:linear-gradient(90deg,#aeb3b3,#f1f3f2 55%,#a7adae)}
+.fridge-photo{position:absolute;z-index:1;width:108px;padding:5px;background:#f8f8f5;border:1px solid #e4e6e4;border-radius:2px;box-shadow:0 3px 8px #2730261c}
+.fridge-photo:nth-child(1){left:25px;top:21px}
+.fridge-photo:nth-child(2){left:150px;top:21px}
+.fridge-photo:nth-child(3){left:25px;top:132px}
 .fridge-photo img{display:block;width:100%;height:70px;object-fit:cover}
 .fridge-photo.portrait-photo{width:96px}
-.fridge-photo.portrait-photo img{height:104px;object-position:center 68%}
-.fridge-note{position:absolute;z-index:2;right:29px;top:151px;width:132px;min-height:103px;padding:18px 9px 10px;display:grid;place-items:center;background:linear-gradient(145deg,#fff1bc,#f6df9e);box-shadow:0 5px 11px #27302626;transform:rotate(3deg)}
-.fridge-note p{margin:0;color:#57513c;text-align:center;font:italic 17px/1.35 "Bradley Hand","Segoe Print","Comic Sans MS",cursive}
-.note-pin{position:absolute;top:-7px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:#bd7054;border:2px solid #f8ded0;box-shadow:0 1px 3px #3335}
-.hero-art.fridge-art .art-caption{right:1%;bottom:0}
+.fridge-photo.portrait-photo img{height:98px;object-position:center 68%}
+.fridge-note{position:absolute;z-index:2;right:24px;top:132px;width:132px;min-height:108px;padding:17px 12px;display:flex;align-items:center;background:#f5f4ef;border:1px solid #e2e1d9;border-left:3px solid #69745f;box-shadow:0 3px 8px #27302616}
+.fridge-note p{margin:0;color:#353d31;text-align:left;font:500 15px/1.5 var(--sans);letter-spacing:-.02em}
 @media(max-width:650px){.hero-art.fridge-art{height:350px;transform:scale(.9);margin:-12px 0 -20px}.fridge-shell{width:min(335px,95%)}}
