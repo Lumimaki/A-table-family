@@ -1,4 +1,4 @@
-const CACHE_NAME = "a-table-v12";
+const CACHE_NAME = "a-table-v13";
 const CORE_ASSETS = ["./", "./index.html", "./style.css?v=12", "./app.js?v=11", "./recipes.json", "./manifest.json", "./icons/icon.svg", "./icons/icon-512.png", "./images/fridge/lake-sunset.jpg", "./images/fridge/winter-lake.jpg", "./images/fridge/sunset-dock.jpg"];
 
 self.addEventListener("install", event => {
