@@ -30,9 +30,15 @@ The first successful visit caches the app shell and recipes for offline use. Bro
 
 ## Add recipes
 
-Edit `recipes.json` and add a recipe object to the top-level array. Use a unique `id`, integer `totalMinutes`, `difficulty` (`Easy` or `Medium`), `cuisine`, `mealType` and `tags` for filters. Ingredients have a stable `id`, display `name`, metric `quantity` and `unit`, supermarket `category`, and optional `optional: true`. Use identifiers consistently (for example `tomato`, `olive-oil`, `chicken`). `instructions` is an array of complete steps. Optional ingredient matches are excluded from missing-ingredient counts and from the shopping-list “missing” action.
+Edit `recipes.json` and add a recipe object to the top-level array. Use a unique `id`, integer `totalMinutes`, `difficulty` (`Helppo` or `Keskivaikea`), `cuisine`, `mealType` and `tags` for filters. Set `mainIngredients` to the IDs of the defining ingredients of the dish, drawn from its required ingredients. Ingredients have a stable `id`, display `name`, metric `quantity` and `unit`, supermarket `category`, and optional `optional: true`. Use identifiers consistently (for example `tomato`, `olive-oil`, `chicken`). `instructions` is an array of complete steps. Optional ingredient matches are excluded from missing-ingredient counts and from the shopping-list “missing” action.
 
 Ingredient matching checks presence, not quantities. Familiar names and aliases are normalised by `app.js`; if you introduce a synonym, add it to `INGREDIENT_ALIASES`. Visuals use the built-in illustration fallback selected by `visual`; no remote food photography is required.
+
+## Kitchen search
+
+Enter ingredients separated by commas, semicolons or the Finnish word “ja”. Unknown terms stay in the input for correction. Matches require a main ingredient or at least half of the required non-staples, plus any meat or fish in the recipe. Optional ingredients and assumed staples never increase relevance. Complete matches come first, then results are ordered by coverage, main ingredients matched, fewer missing items and cooking time. The shopping limit and required ingredient filters apply to this same set.
+
+Run `node --test tests/pantry.test.cjs` to check the catalogue and search behaviour.
 
 ## Notes
 

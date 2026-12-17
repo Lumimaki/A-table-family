@@ -1,8 +1,8 @@
 {
   "name": "À table!",
   "short_name": "À table!",
-  "description": "Good food and family time.",
-  "lang": "en",
+  "description": "Hyvää ruokaa yhteisen pöydän ääressä.",
+  "lang": "fi",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
