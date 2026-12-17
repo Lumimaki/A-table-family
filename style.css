@@ -21,21 +21,21 @@
 .fridge-freezer{height:70px;border-bottom:1px solid #c4baa7;box-shadow:0 1px 2px #fff9}
 .fridge-door{position:absolute;inset:70px 0 0;border-radius:0 0 16px 16px}
 .fridge-handle{position:absolute;right:13px;top:47px;width:6px;height:106px;border:1px solid #bcae91;border-radius:6px;background:linear-gradient(90deg,#b6a681,#efe3c8 55%,#b5a47f);box-shadow:1px 2px 3px #50585820}
-.fridge-photo{position:absolute;z-index:1;width:108px;padding:5px;background:#f8f8f5;border:1px solid #e4e6e4;border-radius:2px;box-shadow:0 3px 8px #2730261c}
-.fridge-photo:nth-child(1){left:25px;top:21px}
-.fridge-photo:nth-child(2){left:150px;top:21px}
-.fridge-photo:nth-child(3){left:25px;top:132px}
+.fridge-photo{position:absolute;z-index:1;width:min(34%,108px);padding:5px;background:#f8f8f5;border:1px solid #e4e6e4;border-radius:2px;box-shadow:0 3px 8px #2730261c}
+.fridge-photo:nth-child(1){left:7%;top:21px}
+.fridge-photo:nth-child(2){left:45%;top:21px}
+.fridge-photo:nth-child(3){left:7%;top:132px}
 .fridge-photo img{display:block;width:100%;height:70px;object-fit:cover}
-.fridge-photo.portrait-photo{width:96px}
+.fridge-photo.portrait-photo{width:min(34%,96px)}
 .fridge-photo.portrait-photo img{height:98px;object-position:center 68%}
-.fridge-note{position:absolute;z-index:2;right:24px;top:132px;width:132px;min-height:108px;padding:18px 9px 10px;display:grid;place-items:center;background:linear-gradient(145deg,#fff1bc,#f6df9e);box-shadow:0 5px 11px #27302626;transform:rotate(3deg)}
+.fridge-note{position:absolute;z-index:2;right:8%;top:132px;width:min(47%,132px);min-height:108px;padding:18px 9px 10px;display:grid;place-items:center;background:linear-gradient(145deg,#fff1bc,#f6df9e);box-shadow:0 5px 11px #27302626;transform:rotate(3deg)}
 .fridge-note p{margin:0;color:#57513c;text-align:center;font:italic 17px/1.35 "Bradley Hand","Segoe Print","Comic Sans MS",cursive}
 .note-pin{position:absolute;top:-7px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:#bd7054;border:2px solid #f8ded0;box-shadow:0 1px 3px #3335}
 @media(max-width:650px){.hero-art.fridge-art{height:350px;transform:scale(.9);margin:-12px 0 -20px}.fridge-shell{width:min(335px,95%)}}
 
 :root{--cream:#f5f4ef;--paper:#fffefa;--ink:#252820;--muted:#6e7068;--olive:#4a5842;--olive-dark:#374432;--sage:#e5e9df;--terracotta:#a76d56;--line:#deded6;--shadow:0 12px 30px rgba(38,42,34,.07);--serif:Georgia,"Times New Roman",serif;--sans:"Avenir Next","Helvetica Neue",Arial,sans-serif}
 body{background:var(--cream);color:var(--ink)}
-.topbar{height:72px;padding:0 clamp(20px,5vw,76px);background:var(--cream);border-bottom-color:#dfdfd7}
+.topbar{height:72px;padding:0 clamp(20px,5vw,76px);background:var(--cream);backdrop-filter:none;border-bottom-color:#dfdfd7}
 .brand-mark{width:35px;height:35px;border-radius:8px;font-size:21px}
 .brand strong{font-size:15px;letter-spacing:-.02em}
 .brand small{font-size:9px;letter-spacing:.11em}
@@ -46,14 +46,30 @@ body{background:var(--cream);color:var(--ink)}
 .button-primary{background:var(--olive-dark)}
 .button-primary:hover{background:#293728}
 .button-outline{border-color:#c8cbc2;border-radius:4px}
-.hero{max-width:1360px;padding:52px clamp(28px,6.5vw,92px) 38px;grid-template-columns:.95fr 1.05fr;gap:4%}
-.hero-copy{width:100%;max-width:500px;min-width:0}
-.hero-eyebrow{margin-bottom:20px;letter-spacing:.2em}
-.hero h1{font-size:clamp(48px,4.8vw,64px);line-height:1.17;letter-spacing:-.035em;margin-bottom:clamp(20px,2vw,28px)}
+.hero{max-width:1360px;padding:52px clamp(28px,6.5vw,92px) 38px;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:4%}
+.hero-copy{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  row-gap:clamp(20px,2vw,28px);
+  width:100%;
+  max-width:500px;
+  min-width:0;
+}
+.hero-eyebrow{margin:0;letter-spacing:.2em}
+#hero-title{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  row-gap:.12em;
+  margin:0;
+  font-size:clamp(48px,4.8vw,64px);
+  line-height:1.2;
+  letter-spacing:-.035em;
+  overflow-wrap:anywhere;
+}
 .hero h1 em{display:block;color:#59694d}
 .hero-description{max-width:390px;margin:18px 0 25px;color:var(--muted);font-size:14px;line-height:1.75}
 .hero-actions{gap:18px}
-.hero-art.fridge-art{height:400px;transform:none}
+.hero-art.fridge-art{height:400px;transform:none;contain:paint}
 .fridge-shell{perspective:1100px;isolation:isolate}
 .fridge-interior{position:absolute;z-index:1;inset:70px 0 0;overflow:hidden;border-radius:0 0 16px 16px;background:linear-gradient(90deg,#f8f8f4,#fffefa 42%,#f0f0eb);box-shadow:inset 0 0 16px #45483b14}
 .fridge-interior::before{content:"";position:absolute;top:0;left:50%;width:92px;height:8px;transform:translateX(-50%);border-radius:0 0 8px 8px;background:#fff;box-shadow:0 3px 12px #fff}
@@ -64,7 +80,7 @@ body{background:var(--cream);color:var(--ink)}
 .single-apple{position:absolute;top:98px;left:50%;width:52px;height:58px;transform:translateX(-50%) translateY(7px) scale(.96);opacity:0;filter:drop-shadow(0 5px 5px #30382022);transition:opacity .28s ease .18s,transform .32s ease .18s}
 .single-apple svg{display:block;width:100%;height:100%}
 .fridge-shell.is-open .single-apple{transform:translateX(-50%) translateY(0) scale(1);opacity:1}
-.fridge-door{z-index:2;transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden;background:linear-gradient(112deg,#d9d3c4 0%,#f4f0e5 24%,#e8e1d3 55%,#faf6e9 80%,#d7cfbf 100%);box-shadow:inset 3px 0 7px #fff9,inset -3px 0 7px #7f76551a;transition:transform .68s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.fridge-door{z-index:2;transform-origin:left center;backface-visibility:hidden;background:linear-gradient(112deg,#d9d3c4 0%,#f4f0e5 24%,#e8e1d3 55%,#faf6e9 80%,#d7cfbf 100%);box-shadow:inset 3px 0 7px #fff9,inset -3px 0 7px #7f76551a;transition:transform .68s cubic-bezier(.2,.8,.2,1);cursor:pointer}
 .fridge-door>*{transition:opacity .16s ease}
 .fridge-shell.is-open .fridge-door{transform:rotateY(-108deg)}
 .fridge-shell.is-open .fridge-door>*{opacity:0}
@@ -89,8 +105,8 @@ body{background:var(--cream);color:var(--ink)}
 .ingredient-entry>button{border-radius:4px}
 .manual-item-form input{border-radius:5px}
 .site-footer{border-top:1px solid var(--line);padding-top:18px}
-@media(max-width:900px){.hero{grid-template-columns:1fr .95fr;gap:3%;padding-top:42px}.hero h1{font-size:clamp(44px,5.3vw,58px)}.home-content{padding-top:20px}}
-@media(max-width:650px){.topbar{height:66px}.hero{grid-template-columns:1fr;padding:38px 22px 24px}.hero h1{font-size:clamp(36px,11.5vw,54px)}.hero-description{margin-top:14px}.hero-art.fridge-art{height:390px;transform:scale(.86);margin:0 0 -22px}.fridge-shell{width:min(335px,95%)}.home-content{padding:20px 22px 70px}.section-heading{align-items:flex-start;flex-direction:column}.search-wrap{width:100%}.site-footer{padding-bottom:90px}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:3%;padding-top:42px}#hero-title{font-size:clamp(44px,5.3vw,58px)}.home-content{padding-top:20px}}
+@media(max-width:650px){.topbar{height:66px}.hero{grid-template-columns:1fr;padding:38px 22px 24px}#hero-title{font-size:clamp(36px,11.5vw,54px)}.hero-description{margin-top:14px}.hero-art.fridge-art{height:390px;transform:scale(.86);margin:0 0 -22px}.fridge-shell{width:min(335px,95%)}.home-content{padding:20px 22px 70px}.section-heading{align-items:flex-start;flex-direction:column}.search-wrap{width:100%}.site-footer{padding-bottom:90px}}
 
 /* Allow Finnish compounds and longer controls to wrap on small screens. */
 .card-title,.detail-content h2,.shopping-item label,.match-ingredients,.ingredient-tag{hyphens:auto;overflow-wrap:anywhere;min-width:0}
