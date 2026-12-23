@@ -35,7 +35,10 @@
 
 :root{--cream:#f5f4ef;--paper:#fffefa;--ink:#252820;--muted:#6e7068;--olive:#4a5842;--olive-dark:#374432;--sage:#e5e9df;--terracotta:#a76d56;--line:#deded6;--shadow:0 12px 30px rgba(38,42,34,.07);--serif:Georgia,"Times New Roman",serif;--sans:"Avenir Next","Helvetica Neue",Arial,sans-serif}
 body{background:var(--cream);color:var(--ink)}
-.topbar{height:72px;padding:0 clamp(20px,5vw,76px);background:var(--cream);backdrop-filter:none;border-bottom-color:#dfdfd7}
+body:has(#page-home.active) .topbar{position:static}
+.brand{display:grid;grid-template-columns:35px minmax(0,1fr);column-gap:14px;min-width:0;overflow-wrap:anywhere}
+.brand>span:last-child{display:grid;row-gap:3px;line-height:1.3}
+.topbar{min-height:72px;height:auto;gap:12px;padding:10px clamp(20px,5vw,76px);background:var(--cream);backdrop-filter:none;border-bottom-color:#dfdfd7}
 .brand-mark{width:35px;height:35px;border-radius:8px;font-size:21px}
 .brand strong{font-size:15px;letter-spacing:-.02em}
 .brand small{font-size:9px;letter-spacing:.11em}
@@ -107,7 +110,7 @@ body{background:var(--cream);color:var(--ink)}
 .manual-item-form input{border-radius:5px}
 .site-footer{border-top:1px solid var(--line);padding-top:18px}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:3%;padding-top:42px}#hero-title{font-size:clamp(44px,5.3vw,58px)}.home-content{padding-top:20px}}
-@media(max-width:650px){.topbar{height:66px}.hero{grid-template-columns:1fr;padding:38px 22px 24px}#hero-title{font-size:clamp(36px,11.5vw,54px)}.hero-description{margin-top:14px}.hero-art.fridge-art{height:390px;transform:scale(.86);margin:0 0 -22px}.fridge-shell{width:min(335px,95%)}.home-content{padding:20px 22px 70px}.section-heading{align-items:flex-start;flex-direction:column}.search-wrap{width:100%}.site-footer{padding-bottom:90px}}
+@media(max-width:650px){.topbar{min-height:66px;height:auto}.hero{grid-template-columns:1fr;padding:38px 22px 24px}#hero-title{font-size:clamp(36px,11.5vw,54px)}.hero-description{margin-top:14px}.hero-art.fridge-art{height:390px;transform:scale(.86);margin:0 0 -22px}.fridge-shell{width:min(335px,95%)}.home-content{padding:20px 22px 70px}.section-heading{align-items:flex-start;flex-direction:column}.search-wrap{width:100%}.site-footer{padding-bottom:90px}}
 
 /* Allow Finnish compounds and longer controls to wrap on small screens. */
 .card-title,.detail-content h2,.shopping-item label,.match-ingredients,.ingredient-tag{hyphens:auto;overflow-wrap:anywhere;min-width:0}
