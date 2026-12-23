@@ -102,6 +102,11 @@ body:has(#page-home.active) .topbar{position:static}
 .recipe-card{border-radius:8px;border-color:#e2e2da;box-shadow:0 3px 14px rgba(38,44,31,.04)}
 .recipe-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(38,44,31,.08)}
 .recipe-visual{height:168px}
+.recipe-emoji{font-size:88px;line-height:1}
+.detail-visual .recipe-emoji{font-size:clamp(104px,16vw,128px)}
+@media(max-width:650px){
+  .recipe-emoji{font-size:clamp(58px,18vw,80px)}
+}
 .card-title{letter-spacing:-.02em}
 .page-intro{padding-top:56px}
 .kitchen-panel{border-radius:9px;box-shadow:0 5px 20px rgba(48,56,32,.035)}
